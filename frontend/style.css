@@ -1,0 +1,243 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe6;
+  --panel: #fffaf2;
+  --panel-strong: #f3e6d1;
+  --ink: #1f2933;
+  --muted: #52606d;
+  --accent: #c05621;
+  --accent-dark: #9c4221;
+  --border: #ddc7a2;
+  --success: #2f855a;
+  --danger: #c53030;
+  --shadow: 0 18px 48px rgba(78, 55, 22, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.6), transparent 30%),
+    linear-gradient(180deg, #f8f3eb 0%, var(--bg) 100%);
+  color: var(--ink);
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 56px;
+}
+
+.hero,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 32px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+h1,
+h2,
+h3,
+button {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.05;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.hero-copy,
+.toolbar-copy,
+label,
+textarea,
+input,
+select,
+.message,
+.idea-meta,
+.empty-state {
+  color: var(--muted);
+}
+
+.panel {
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.idea-form,
+.filters {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+input,
+textarea,
+select,
+button {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  background: #fff;
+}
+
+.form-row,
+.button-row,
+.toolbar {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row > *,
+.toolbar > * {
+  flex: 1;
+}
+
+.button-row {
+  margin-top: 8px;
+}
+
+button {
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.filters {
+  min-width: 360px;
+}
+
+.message {
+  min-height: 1.5rem;
+  margin: 12px 0 20px;
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+.message.success {
+  color: var(--success);
+}
+
+.idea-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.idea-card {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #fffdf8 0%, var(--panel-strong) 100%);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.idea-card header,
+.idea-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.idea-card h3 {
+  margin: 0;
+}
+
+.idea-card p {
+  margin: 12px 0;
+}
+
+.idea-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.pill {
+  background: rgba(192, 86, 33, 0.1);
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.idea-actions {
+  margin-top: 14px;
+}
+
+.idea-actions button {
+  padding: 9px 12px;
+}
+
+.idea-actions .delete-button {
+  background: var(--danger);
+}
+
+.empty-state {
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .form-row,
+  .button-row,
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .filters {
+    min-width: 100%;
+  }
+}

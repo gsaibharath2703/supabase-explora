@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hackathon Ideas Board</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Full-Stack Hackathon Demo</p>
+        <h1>Hackathon Ideas Board</h1>
+        <p class="hero-copy">
+          A tiny frontend that talks to an Express MVC API backed by Supabase.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Add or edit an idea</h2>
+        <form id="idea-form" class="idea-form">
+          <input type="hidden" id="idea-id" />
+
+          <label>
+            Title
+            <input id="title" name="title" type="text" placeholder="Idea title" required />
+          </label>
+
+          <label>
+            Description
+            <textarea
+              id="description"
+              name="description"
+              rows="4"
+              placeholder="What problem does this solve?"
+              required
+            ></textarea>
+          </label>
+
+          <div class="form-row">
+            <label>
+              Category
+              <select id="category" name="category" required>
+                <option value="community">Community</option>
+                <option value="operations">Operations</option>
+                <option value="education">Education</option>
+                <option value="productivity">Productivity</option>
+              </select>
+            </label>
+
+            <label>
+              Status
+              <select id="status" name="status" required>
+                <option value="open">Open</option>
+                <option value="in-progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" id="save-button">Save idea</button>
+            <button type="button" id="cancel-button" class="ghost" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div>
+            <h2>Ideas</h2>
+            <p class="toolbar-copy">Filter the API results without touching Supabase directly.</p>
+          </div>
+
+          <div class="filters">
+            <label>
+              Category
+              <select id="filter-category">
+                <option value="">All</option>
+                <option value="community">Community</option>
+                <option value="operations">Operations</option>
+                <option value="education">Education</option>
+                <option value="productivity">Productivity</option>
+              </select>
+            </label>
+
+            <label>
+              Status
+              <select id="filter-status">
+                <option value="">All</option>
+                <option value="open">Open</option>
+                <option value="in-progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+
+            <label>
+              Search
+              <input id="filter-search" type="search" placeholder="Search title or description" />
+            </label>
+
+            <button type="button" id="refresh-button" class="ghost">Refresh</button>
+          </div>
+        </div>
+
+        <p id="message" class="message" role="status"></p>
+        <ul id="idea-list" class="idea-list"></ul>
+      </section>
+    </main>
+
+    <script src="./script.js" type="module"></script>
+  </body>
+</html>

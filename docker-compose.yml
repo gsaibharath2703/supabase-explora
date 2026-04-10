@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      PORT: 4000
+      FRONTEND_ORIGIN: http://127.0.0.1:5500
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+    ports:
+      - "4000:4000"
+
+  verifier:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    environment:
+      API_BASE_URL: http://backend:4000/api
+    depends_on:
+      - backend
+    command: ["node", "scripts/verify-api-flow.js"]
